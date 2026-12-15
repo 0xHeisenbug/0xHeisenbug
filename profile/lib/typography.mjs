@@ -216,3 +216,25 @@ export function textToBitmapMatrix(text) {
     matrix
   };
 }
+
+export function textToCharacterBitmaps(text) {
+  const chars = String(text).split('');
+  const rows = 7;
+  let colOffset = 0;
+
+  return chars.map((ch) => {
+    const glyph = GLYPHS[ch] ?? GLYPHS[ch.toUpperCase()] ?? GLYPHS[' '];
+    const matrix = Array.from({ length: rows }, (_, r) =>
+      glyph[r].split('').map((b) => (b === '1' ? 1 : 0))
+    );
+    const startCol = colOffset;
+    colOffset += 6; // 5 glyph cols + 1 spacing col
+    return {
+      char: ch,
+      startCol,
+      rows,
+      cols: 5,
+      matrix
+    };
+  });
+}

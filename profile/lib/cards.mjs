@@ -1,8 +1,8 @@
 import { createRng, escapeXml, formatNumber, truncate } from './helpers.mjs';
 import { renderCardFrame, renderIconPath, wrapSvg } from './svg-utils.mjs';
 import { buildAnimationStyles } from './animation.mjs';
-import { renderNoiseUnderlay, renderPixelMatrix } from './pixel-art.mjs';
-import { textToBitmapMatrix } from './typography.mjs';
+import { renderPixelMatrix } from './pixel-art.mjs';
+import { textToCharacterBitmaps } from './typography.mjs';
 
 function getLanguageShade(index, theme) {
   const shades = [
@@ -52,7 +52,18 @@ export function renderHeaderCard({ config, theme, portrait }) {
   const fontFamily = config.typography.fontFamily;
   const styles = buildAnimationStyles(config);
 
-  // Left: 40x40 portrait
+  // Phase 1 (0.0-1.2s): Background grid & crimson border initialization
+  const initGridLines = `
+    <g class="bg-init">
+      <line x1="410" y1="24" x2="410" y2="${height - 24}" stroke="${theme.border}" stroke-width="1" stroke-dasharray="4 4" opacity="0.65" />
+      <line x1="426" y1="164" x2="${width - 34}" y2="164" stroke="${theme.border}" stroke-width="1" opacity="0.55" />
+    </g>
+    <g class="border-init">
+      ${renderCardFrame({ width, height, theme })}
+    </g>
+  `;
+
+  // Phase 2 (1.0-2.0s): Visual elements (40x40 portrait + supporting panels & pills)
   const portraitOriginX = 44;
   const portraitOriginY = 40;
   const portraitCell = 7;
@@ -60,11 +71,14 @@ export function renderHeaderCard({ config, theme, portrait }) {
   const portraitSize = 40 * (portraitCell + portraitGap) - portraitGap; // 338.5
 
   const portraitFrame = `
-    <rect x="${portraitOriginX - 10}" y="${portraitOriginY - 10}" width="${(portraitSize + 20).toFixed(1)}" height="${(portraitSize + 20).toFixed(1)}" rx="10" fill="${theme.background}" stroke="${theme.border}" stroke-width="1" />
-    <text x="${portraitOriginX}" y="${portraitOriginY - 16}" fill="${theme.textSecondary}" font-size="10" font-weight="600" letter-spacing="1.4">ID // 40x40 PIXEL PORTRAIT</text>
+    <g class="anim-line" style="animation-delay: 0.95s">
+      <rect x="${portraitOriginX - 10}" y="${portraitOriginY - 10}" width="${(portraitSize + 20).toFixed(1)}" height="${(portraitSize + 20).toFixed(1)}" rx="10" fill="${theme.background}" stroke="${theme.border}" stroke-width="1" />
+      <text x="${portraitOriginX}" y="${portraitOriginY - 16}" fill="${theme.textSecondary}" font-size="10" font-weight="600" letter-spacing="1.4">ID // 40x40 PIXEL PORTRAIT</text>
+    </g>
   `;
 
-  const portraitSvg = renderPixelMatrix({
+  // Portrait squares reveal during Phase 2 (1.0s .. 1.95s)
+  const portraitRaw = renderPixelMatrix({
     matrix: portrait.matrix,
     originX: portraitOriginX,
     originY: portraitOriginY,
@@ -76,46 +90,45 @@ export function renderHeaderCard({ config, theme, portrait }) {
     renderEmpty: true,
     animate: true,
     delayMode: 'diagonal',
-    maxDelaySec: 1.8,
+    maxDelaySec: 0.95,
     seed: 101
-  });
+  }).replace(/animation-delay:\s*([\d.]+)s/g, (_, d) => `animation-delay: ${(1.0 + Number(d)).toFixed(2)}s`);
+  const portraitSvg = portraitRaw;
 
-  // Right: Pixel-art 0xHEISENBUG + Tagline + Bio + Positioning
+  // Phase 3 (2.2-4.5s): NAME REVEAL LAST — Square Blur Formation -> Sharp Character Reveal
   const rightX = 426;
-  const nameBitmap = textToBitmapMatrix(config.identity.displayName);
+  const charBitmaps = textToCharacterBitmaps(config.identity.displayName);
   const nameCell = 9.5;
   const nameGap = 2;
+  const nameStep = nameCell + nameGap;
   const nameY = 58;
 
-  const noiseSvg = renderNoiseUnderlay({
-    rows: nameBitmap.rows,
-    cols: nameBitmap.cols,
-    originX: rightX,
-    originY: nameY,
-    cellSize: nameCell,
-    gap: nameGap,
-    radius: 2,
-    palette: theme.heatmap,
-    density: 0.25,
-    seed: 777
+  const blurGroups = [];
+  const charGroups = charBitmaps.map((item, charIdx) => {
+    const charX = rightX + item.startCol * nameStep;
+    const blurDelay = (0.75 + charIdx * 0.06).toFixed(2);
+    const charDelay = (0.9 + charIdx * 0.06).toFixed(2);
+    const blurRects = [];
+    const rects = [];
+    for (let r = 0; r < item.rows; r++) {
+      for (let c = 0; c < item.cols; c++) {
+        if (!item.matrix[r][c]) continue;
+        const rx = (charX + c * nameStep).toFixed(2);
+        const ry = (nameY + r * nameStep).toFixed(2);
+        const color = r < 2 ? theme.accentBright : theme.accentPrimary;
+        blurRects.push(
+          `<rect x="${rx}" y="${ry}" width="${nameCell}" height="${nameCell}" rx="2" fill="${theme.accentBright}" />`
+        );
+        rects.push(
+          `<rect x="${rx}" y="${ry}" width="${nameCell}" height="${nameCell}" rx="2" fill="${color}" />`
+        );
+      }
+    }
+    blurGroups.push(`<g class="char-blur-px" style="animation-delay: ${blurDelay}s">${blurRects.join('')}</g>`);
+    return `<g class="name-char" style="animation-delay: ${charDelay}s">${rects.join('')}</g>`;
   });
 
-  const nameMatrix = nameBitmap.matrix.map((row) => row.map((v) => (v ? 6 : 0)));
-  const nameSvg = renderPixelMatrix({
-    matrix: nameMatrix,
-    originX: rightX,
-    originY: nameY,
-    cellSize: nameCell,
-    gap: nameGap,
-    radius: 2,
-    palette: theme.heatmap,
-    emptyColor: theme.emptySquare,
-    renderEmpty: false,
-    animate: true,
-    delayMode: 'ltr',
-    maxDelaySec: 1.6,
-    seed: 202
-  });
+  const nameSvg = `${blurGroups.join('\n')}\n<g class="name-group">${charGroups.join('\n')}</g>`;
 
   const taglineY = 182;
   const bioY = 218;
@@ -135,7 +148,7 @@ export function renderHeaderCard({ config, theme, portrait }) {
       const row = Math.floor(idx / 3);
       const px = rightX + col * (pillW + pillGapX);
       const py = pillsStartY + row * (pillH + pillGapY);
-      const delay = (0.8 + idx * 0.12).toFixed(2);
+      const delay = (0.45 + idx * 0.05).toFixed(2);
       return `
       <g class="anim-line" style="animation-delay: ${delay}s">
         <rect x="${px}" y="${py}" width="${pillW}" height="${pillH}" rx="6" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1" />
@@ -162,18 +175,17 @@ export function renderHeaderCard({ config, theme, portrait }) {
   `;
 
   const body = `
-    ${renderCardFrame({ width, height, theme })}
+    ${initGridLines}
     ${sweepSvg}
     ${portraitFrame}
     ${portraitSvg}
     <g>
-      <text x="${rightX}" y="42" fill="${theme.accentBright}" font-size="11" font-weight="700" letter-spacing="2">@${escapeXml(config.identity.username.toUpperCase())} // CRIMSON CYBER PORTFOLIO</text>
-      ${noiseSvg}
-      ${nameSvg}
-      <text class="anim-line" style="animation-delay: 0.5s" x="${rightX}" y="${taglineY}" fill="${theme.accentBright}" font-size="15" font-weight="700" letter-spacing="2.2">${escapeXml(config.identity.tagline)}</text>
-      <text class="anim-line" style="animation-delay: 0.65s" x="${rightX}" y="${bioY}" fill="${theme.textSecondary}" font-size="14" font-weight="400">${escapeXml(config.identity.bio)}</text>
+      <text class="anim-line" style="animation-delay: 1.05s" x="${rightX}" y="42" fill="${theme.accentBright}" font-size="11" font-weight="700" letter-spacing="2">@${escapeXml(config.identity.username.toUpperCase())} // CRIMSON CYBER PORTFOLIO</text>
+      <text class="anim-line" style="animation-delay: 1.15s" x="${rightX}" y="${taglineY}" fill="${theme.accentBright}" font-size="15" font-weight="700" letter-spacing="2.2">${escapeXml(config.identity.tagline)}</text>
+      <text class="anim-line" style="animation-delay: 1.25s" x="${rightX}" y="${bioY}" fill="${theme.textSecondary}" font-size="14" font-weight="400">${escapeXml(config.identity.bio)}</text>
       ${pillsSvg}
-      <text class="anim-line" style="animation-delay: 1.4s" x="${rightX}" y="376" fill="${theme.textSecondary}" font-size="11">STATUS: <tspan fill="${theme.accentBright}" font-weight="700">ONLINE</tspan>  |  MODE: <tspan fill="${theme.textPrimary}">AUTONOMOUS ENGINEERING</tspan></text>
+      <text class="anim-line" style="animation-delay: 1.95s" x="${rightX}" y="376" fill="${theme.textSecondary}" font-size="11">STATUS: <tspan fill="${theme.accentBright}" font-weight="700">ONLINE</tspan>  |  MODE: <tspan fill="${theme.textPrimary}">AUTONOMOUS ENGINEERING</tspan></text>
+      ${nameSvg}
     </g>
   `;
 
@@ -331,6 +343,11 @@ export function renderStatsCard({ config, theme }) {
   const startX = 68;
   const baseY = 266;
 
+  // Base foundation layer appears first
+  const baseLayer = `
+    <line class="anim-line" style="animation-delay: 0.12s" x1="36" y1="${baseY + 4}" x2="${width - 36}" y2="${baseY + 4}" stroke="${theme.border}" stroke-width="1.5" />
+  `;
+
   const towersSvg = metrics
     .map((m, idx) => {
       const cx = startX + idx * colStep;
@@ -345,19 +362,22 @@ export function renderStatsCard({ config, theme }) {
         const isActive = b < activeBlocks;
         const level = Math.min(7, 2 + Math.floor((b / maxBlocks) * 5));
         const fill = isActive ? theme.heatmap[level] : theme.emptySquare;
-        const delay = (0.2 + idx * 0.14 + b * 0.05).toFixed(2);
-        const cls = isActive ? ' class="px-sq"' : '';
+        // Layer-by-layer bottom-to-top reveal (0.28s .. 1.36s)
+        const delay = (0.28 + b * 0.12).toFixed(2);
+        const cls = isActive ? ' class="px-layer"' : '';
         const st = isActive ? ` style="animation-delay: ${delay}s"` : '';
+        const edge = isActive ? ` stroke="${theme.accentBright}" stroke-opacity="0.32" stroke-width="0.8"` : '';
         blocks.push(
-          `<rect${cls}${st} x="${cx - blockW / 2}" y="${by}" width="${blockW}" height="${blockH}" rx="2.5" fill="${fill}" opacity="${isActive ? '1' : '0.45'}" />`
+          `<rect${cls}${st} x="${cx - blockW / 2}" y="${by}" width="${blockW}" height="${blockH}" rx="2.5" fill="${fill}"${edge} opacity="${isActive ? '1' : '0.35'}" />`
         );
       }
 
+      const labelDelay = (1.55 + idx * 0.08).toFixed(2);
       return `
       <g>
         ${blocks.join('\n')}
-        <text x="${cx}" y="${baseY + 24}" text-anchor="middle" fill="${theme.textPrimary}" font-size="14" font-weight="700">${escapeXml(formatNumber(m.value))}</text>
-        <text x="${cx}" y="${baseY + 42}" text-anchor="middle" fill="${theme.textSecondary}" font-size="10.5" font-weight="600">${escapeXml(m.label)}</text>
+        <text class="anim-line" style="animation-delay: ${labelDelay}s" x="${cx}" y="${baseY + 24}" text-anchor="middle" fill="${theme.textPrimary}" font-size="14" font-weight="700">${escapeXml(formatNumber(m.value))}</text>
+        <text class="anim-line" style="animation-delay: ${labelDelay}s" x="${cx}" y="${baseY + 42}" text-anchor="middle" fill="${theme.textSecondary}" font-size="10.5" font-weight="600">${escapeXml(m.label)}</text>
       </g>`;
     })
     .join('\n');
@@ -370,8 +390,9 @@ export function renderStatsCard({ config, theme }) {
       title: 'GITHUB STATS',
       tag: demoLabel
     })}
+    ${baseLayer}
     ${towersSvg}
-    <text x="${width / 2}" y="324" text-anchor="middle" fill="${theme.textSecondary}" font-size="10.5">LOGARITHMIC PIXEL TOWER SCALE • ${escapeXml(demoLabel)}</text>
+    <text class="anim-line" style="animation-delay: 1.95s" x="${width / 2}" y="324" text-anchor="middle" fill="${theme.textSecondary}" font-size="10.5">LOGARITHMIC PIXEL TOWER SCALE • ${escapeXml(demoLabel)}</text>
   `;
 
   return wrapSvg({
@@ -762,6 +783,8 @@ export function renderLinksCard({ config, theme }) {
     })
     .join('\n');
 
+  const connectionTrace = `<line class="anim-trace" style="animation-delay: 0.1s" x1="${marginX}" y1="64" x2="${width - marginX}" y2="64" stroke="${theme.accentPrimary}" stroke-width="1.2" opacity="0.55" />`;
+
   const body = `
     ${renderCardFrame({
       width,
@@ -770,6 +793,7 @@ export function renderLinksCard({ config, theme }) {
       title: 'CONNECT // LINKS',
       tag: 'VERIFIED'
     })}
+    ${connectionTrace}
     ${buttonsSvg}
   `;
 

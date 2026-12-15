@@ -74,7 +74,7 @@ export function renderCardHeader({ width, theme, title, subtitle = '', tag = '' 
   `.trim();
 }
 
-export function wrapSvg({ width, height, theme, fontFamily, styles, body, title }) {
+export function wrapSvg({ width, height, theme, fontFamily, styles, body, title, entranceDelaySec = 0.05 }) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(title)}">
   <title>${escapeXml(title)}</title>
@@ -89,7 +89,9 @@ export function wrapSvg({ width, height, theme, fontFamily, styles, body, title 
     ${styles}
   </style>
   <rect width="${width}" height="${height}" fill="${theme.background}" rx="12" />
-  ${body}
+  <g class="section-enter" style="animation-delay: ${entranceDelaySec.toFixed(2)}s">
+    ${body}
+  </g>
 </svg>
 `;
 }
