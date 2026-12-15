@@ -167,23 +167,27 @@ async function main() {
         xml.includes('@keyframes') &&
         xml.includes('prefers-reduced-motion') &&
         xml.includes('section-enter') &&
-        xml.includes('infinite');
+        xml.includes('1 forwards');
+      // Only ccAmbientBreath may use infinite; no entrance/content class may loop
+      const strippedAmbient = xml.replace(/ccAmbientBreath[^;]*;/g, '');
+      const hasForbiddenInfinite = strippedAmbient.includes('infinite');
       const unescapedAmp = /&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)/.test(xml);
       const hasOfflineStatus = /OFFLINE|AWAITING TOKEN|NO TOKEN|AWAITING GITHUB_TOKEN/i.test(xml);
 
       if (!hasSvgRoot) fail(`${rel}: invalid SVG root`);
       if (!hasDims) fail(`${rel}: expected ${dims.width}x${dims.height}`);
-      if (!hasAnim) fail(`${rel}: missing looping animations or reduced-motion`);
-      if (name === 'header' && (!xml.includes('name-char') || !xml.includes('char-blur-px') || !xml.includes('ccNameGlowLoop'))) {
-        fail(`${rel}: missing 4-phase Visual-First Name-Last looping classes`);
+      if (!hasAnim) fail(`${rel}: missing one-shot entrance animations or reduced-motion`);
+      if (hasForbiddenInfinite) fail(`${rel}: entrance/content animation must not be infinite`);
+      if (name === 'header' && (!xml.includes('name-char') || !xml.includes('char-blur-px') || !xml.includes('ccNameGlowBrief'))) {
+        fail(`${rel}: missing 4-phase Visual-First Name-Last opening classes`);
       }
       if (name === 'stats' && !xml.includes('px-layer')) fail(`${rel}: missing layered px-layer reveal`);
       if (name === 'links' && !xml.includes('anim-trace')) fail(`${rel}: missing connection trace reveal`);
       if (unescapedAmp) fail(`${rel}: contains unescaped ampersand`);
       if (hasOfflineStatus) fail(`${rel}: contains OFFLINE / AWAITING TOKEN status`);
 
-      if (hasSvgRoot && hasDims && hasAnim && !unescapedAmp && !hasOfflineStatus) {
-        pass(`SVG ${rel} (${dims.width}x${dims.height}, loop)`);
+      if (hasSvgRoot && hasDims && hasAnim && !hasForbiddenInfinite && !unescapedAmp && !hasOfflineStatus) {
+        pass(`SVG ${rel} (${dims.width}x${dims.height}, enter-once)`);
       }
     }
   }

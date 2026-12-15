@@ -106,8 +106,8 @@ export function renderHeaderCard({ config, theme, portrait }) {
   const blurGroups = [];
   const charGroups = charBitmaps.map((item, charIdx) => {
     const charX = rightX + item.startCol * nameStep;
-    const blurDelay = (0.75 + charIdx * 0.06).toFixed(2);
-    const charDelay = (0.9 + charIdx * 0.06).toFixed(2);
+    const blurDelay = (1.95 + charIdx * 0.12).toFixed(2);
+    const charDelay = (2.25 + charIdx * 0.12).toFixed(2);
     const blurRects = [];
     const rects = [];
     for (let r = 0; r < item.rows; r++) {
@@ -148,7 +148,7 @@ export function renderHeaderCard({ config, theme, portrait }) {
       const row = Math.floor(idx / 3);
       const px = rightX + col * (pillW + pillGapX);
       const py = pillsStartY + row * (pillH + pillGapY);
-      const delay = (0.45 + idx * 0.05).toFixed(2);
+      const delay = (1.2 + idx * 0.09).toFixed(2);
       return `
       <g class="anim-line" style="animation-delay: ${delay}s">
         <rect x="${px}" y="${py}" width="${pillW}" height="${pillH}" rx="6" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1" />
