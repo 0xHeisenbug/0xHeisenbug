@@ -59,7 +59,7 @@ export function renderHeaderCard({ config, theme, portrait }) {
       <line x1="426" y1="164" x2="${width - 34}" y2="164" stroke="${theme.border}" stroke-width="1" opacity="0.55" />
     </g>
     <g class="border-init">
-      ${renderCardFrame({ width, height, theme })}
+      ${renderCardFrame({ width, height, theme, cardId: 'header' })}
     </g>
   `;
 
@@ -243,7 +243,8 @@ export function renderAboutCard({ config, theme }) {
       height,
       theme,
       title: 'ABOUT // GIT LOG --GRAPH',
-      tag: 'BRANCH: MAIN'
+      tag: 'BRANCH: MAIN',
+      cardId: 'about'
     })}
     ${branchLine}
     ${rowsSvg}
@@ -303,7 +304,8 @@ export function renderStackCard({ config, theme }) {
       height,
       theme,
       title: 'TECH STACK // MODULES',
-      tag: `${stack.length} TOOLS`
+      tag: `${stack.length} TOOLS`,
+      cardId: 'stack'
     })}
     ${tilesSvg}
   `;
@@ -388,7 +390,8 @@ export function renderStatsCard({ config, theme }) {
       height,
       theme,
       title: 'GITHUB STATS',
-      tag: demoLabel
+      tag: demoLabel,
+      cardId: 'stats'
     })}
     ${baseLayer}
     ${towersSvg}
@@ -441,8 +444,11 @@ export function renderLanguagesCard({ config, theme }) {
       const fill = cells[idx] ?? theme.emptySquare;
       const active = Boolean(cells[idx]);
       const delay = (0.12 + (r * 10 + c) * 0.015).toFixed(2);
+      const cls = active
+        ? (idx % 7 === 0 ? ` class="px-sq ambient-cell"` : ` class="px-sq"`)
+        : '';
       squares.push(
-        `<rect${active ? ` class="px-sq" style="animation-delay: ${delay}s"` : ''} x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}" opacity="${active ? '1' : '0.5'}" />`
+        `<rect${cls}${active ? ` style="animation-delay: ${delay}s"` : ''} x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}" opacity="${active ? '1' : '0.5'}" />`
       );
     }
   }
@@ -472,7 +478,8 @@ export function renderLanguagesCard({ config, theme }) {
       height,
       theme,
       title: 'LANGUAGES // 10x10',
-      tag: `${demoLabel} • 1 SQ = 1%`
+      tag: `${demoLabel} • 1 SQ = 1%`,
+      cardId: 'languages'
     })}
     ${squares.join('\n')}
     ${legendSvg}
@@ -567,7 +574,9 @@ export function renderStreakCard({ config, theme }) {
       const fill = lvl === 0 ? theme.emptySquare : theme.heatmap[lvl];
       const stroke = inLongest ? ` stroke="${theme.textPrimary}" stroke-width="1.1"` : '';
       const delay = (0.1 + (w / 53) * 1.4).toFixed(2);
-      const cls = lvl > 0 ? ` class="px-sq" style="animation-delay: ${delay}s"` : '';
+      const cls = lvl > 0
+        ? (lvl >= 6 && idx % 5 === 0 ? ` class="px-sq ambient-cell" style="animation-delay: ${delay}s"` : ` class="px-sq" style="animation-delay: ${delay}s"`)
+        : '';
       gridSquares.push(
         `<rect${cls} x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}"${stroke} opacity="${lvl === 0 ? '0.55' : '1'}" />`
       );
@@ -580,7 +589,8 @@ export function renderStreakCard({ config, theme }) {
       height,
       theme,
       title: 'CONTRIBUTION STREAK // 53W MATRIX',
-      tag: demoLabel
+      tag: demoLabel,
+      cardId: 'streak'
     })}
     ${statBoxes}
     ${gridSquares.join('\n')}
@@ -734,7 +744,8 @@ export function renderProjectsCard({ config, theme }) {
       height,
       theme,
       title: 'FEATURED PROJECTS',
-      tag: demoLabel
+      tag: demoLabel,
+      cardId: 'projects'
     })}
     ${contentSvg}
   `;
@@ -783,7 +794,7 @@ export function renderLinksCard({ config, theme }) {
     })
     .join('\n');
 
-  const connectionTrace = `<line class="anim-trace" style="animation-delay: 0.1s" x1="${marginX}" y1="64" x2="${width - marginX}" y2="64" stroke="${theme.accentPrimary}" stroke-width="1.2" opacity="0.55" />`;
+  const connectionTrace = `<line class="anim-trace ambient-glow" style="animation-delay: 0.1s" x1="${marginX}" y1="64" x2="${width - marginX}" y2="64" stroke="${theme.accentPrimary}" stroke-width="1.2" opacity="0.55" />`;
 
   const body = `
     ${renderCardFrame({
@@ -791,7 +802,8 @@ export function renderLinksCard({ config, theme }) {
       height,
       theme,
       title: 'CONNECT // LINKS',
-      tag: 'VERIFIED'
+      tag: 'VERIFIED',
+      cardId: 'links'
     })}
     ${connectionTrace}
     ${buttonsSvg}
@@ -827,7 +839,7 @@ export function renderFooterCard({ config, theme }) {
   }).join('\n');
 
   const body = `
-    ${renderCardFrame({ width, height, theme })}
+    ${renderCardFrame({ width, height, theme, cardId: 'footer' })}
     <text x="36" y="65" fill="${theme.accentBright}" font-size="14" font-weight="700">&gt; git push origin main</text>
     ${progressSquares}
     <text class="anim-line" style="animation-delay: 1.65s" x="${width - 36}" y="65" text-anchor="end" fill="${theme.textPrimary}" font-size="13.5" font-weight="700">Everything up-to-date</text>

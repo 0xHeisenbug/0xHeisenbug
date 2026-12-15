@@ -82,8 +82,73 @@ export function buildAnimationStyles(_config, extraCss = '') {
         filter: drop-shadow(0 0 1.5px rgba(225, 29, 72, 0.18));
       }
       50% {
-        filter: drop-shadow(0 0 4px rgba(225, 29, 72, 0.34));
+        filter: drop-shadow(0 0 4.5px rgba(225, 29, 72, 0.36));
       }
+    }
+
+    @keyframes ccAmbientRadial {
+      0%, 100% {
+        opacity: 0.05;
+        transform: translate(0px, 0px) scale(1);
+      }
+      50% {
+        opacity: 0.11;
+        transform: translate(26px, -10px) scale(1.06);
+      }
+    }
+
+    @keyframes ccParticleFloatA {
+      0%, 100% {
+        opacity: 0.14;
+        transform: translate(0px, 0px);
+      }
+      50% {
+        opacity: 0.42;
+        transform: translate(6px, -14px);
+      }
+    }
+
+    @keyframes ccParticleFloatB {
+      0%, 100% {
+        opacity: 0.12;
+        transform: translate(0px, 0px);
+      }
+      50% {
+        opacity: 0.36;
+        transform: translate(-8px, -11px);
+      }
+    }
+
+    @keyframes ccBorderLight {
+      0% {
+        transform: translateX(-220px);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.75;
+      }
+      80% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateX(1320px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes ccBorderPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.9; }
+    }
+
+    @keyframes ccCellPulse {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes ccAmbientGlow {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
     }
 
     @keyframes ccReveal {
@@ -161,7 +226,37 @@ export function buildAnimationStyles(_config, extraCss = '') {
     .name-group {
       animation:
         ccNameGlowBrief 0.8s ease-out 3.6s 1 forwards,
-        ccAmbientBreath 4.5s ease-in-out 4.4s infinite;
+        ccAmbientBreath 5.5s ease-in-out 4.4s infinite;
+    }
+
+    .ambient-radial {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ccAmbientRadial 22s ease-in-out infinite;
+    }
+
+    .ambient-particle-a {
+      animation: ccParticleFloatA 15s ease-in-out infinite;
+    }
+
+    .ambient-particle-b {
+      animation: ccParticleFloatB 19s ease-in-out infinite;
+    }
+
+    .border-light {
+      animation: ccBorderLight 11s linear infinite;
+    }
+
+    .border-pulse {
+      animation: ccBorderPulse 6s ease-in-out infinite;
+    }
+
+    .ambient-cell {
+      animation: ccCellPulse 12s ease-in-out infinite;
+    }
+
+    .ambient-glow {
+      animation: ccAmbientGlow 6.5s ease-in-out infinite;
     }
 
     .char-blur-px {
@@ -216,14 +311,21 @@ export function buildAnimationStyles(_config, extraCss = '') {
       .px-sq,
       .px-layer,
       .anim-line,
-      .anim-trace {
+      .anim-trace,
+      .ambient-cell,
+      .ambient-glow,
+      .border-pulse {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
         filter: none !important;
       }
       .char-blur-px,
-      .anim-sweep {
+      .anim-sweep,
+      .ambient-radial,
+      .ambient-particle-a,
+      .ambient-particle-b,
+      .border-light {
         animation: none !important;
         opacity: 0 !important;
       }

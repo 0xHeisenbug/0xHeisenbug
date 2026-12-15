@@ -83,8 +83,73 @@
         filter: drop-shadow(0 0 1.5px rgba(225, 29, 72, 0.18));
       }
       50% {
-        filter: drop-shadow(0 0 4px rgba(225, 29, 72, 0.34));
+        filter: drop-shadow(0 0 4.5px rgba(225, 29, 72, 0.36));
       }
+    }
+
+    @keyframes ccAmbientRadial {
+      0%, 100% {
+        opacity: 0.05;
+        transform: translate(0px, 0px) scale(1);
+      }
+      50% {
+        opacity: 0.11;
+        transform: translate(26px, -10px) scale(1.06);
+      }
+    }
+
+    @keyframes ccParticleFloatA {
+      0%, 100% {
+        opacity: 0.14;
+        transform: translate(0px, 0px);
+      }
+      50% {
+        opacity: 0.42;
+        transform: translate(6px, -14px);
+      }
+    }
+
+    @keyframes ccParticleFloatB {
+      0%, 100% {
+        opacity: 0.12;
+        transform: translate(0px, 0px);
+      }
+      50% {
+        opacity: 0.36;
+        transform: translate(-8px, -11px);
+      }
+    }
+
+    @keyframes ccBorderLight {
+      0% {
+        transform: translateX(-220px);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.75;
+      }
+      80% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateX(1320px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes ccBorderPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.9; }
+    }
+
+    @keyframes ccCellPulse {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes ccAmbientGlow {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
     }
 
     @keyframes ccReveal {
@@ -162,7 +227,37 @@
     .name-group {
       animation:
         ccNameGlowBrief 0.8s ease-out 3.6s 1 forwards,
-        ccAmbientBreath 4.5s ease-in-out 4.4s infinite;
+        ccAmbientBreath 5.5s ease-in-out 4.4s infinite;
+    }
+
+    .ambient-radial {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ccAmbientRadial 22s ease-in-out infinite;
+    }
+
+    .ambient-particle-a {
+      animation: ccParticleFloatA 15s ease-in-out infinite;
+    }
+
+    .ambient-particle-b {
+      animation: ccParticleFloatB 19s ease-in-out infinite;
+    }
+
+    .border-light {
+      animation: ccBorderLight 11s linear infinite;
+    }
+
+    .border-pulse {
+      animation: ccBorderPulse 6s ease-in-out infinite;
+    }
+
+    .ambient-cell {
+      animation: ccCellPulse 12s ease-in-out infinite;
+    }
+
+    .ambient-glow {
+      animation: ccAmbientGlow 6.5s ease-in-out infinite;
     }
 
     .char-blur-px {
@@ -217,14 +312,21 @@
       .px-sq,
       .px-layer,
       .anim-line,
-      .anim-trace {
+      .anim-trace,
+      .ambient-cell,
+      .ambient-glow,
+      .border-pulse {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
         filter: none !important;
       }
       .char-blur-px,
-      .anim-sweep {
+      .anim-sweep,
+      .ambient-radial,
+      .ambient-particle-a,
+      .ambient-particle-b,
+      .border-light {
         animation: none !important;
         opacity: 0 !important;
       }
@@ -233,11 +335,34 @@
   <rect width="1280" height="150" fill="#09090D" rx="12" />
   <g class="section-enter" style="animation-delay: 0.05s">
     
-    <rect x="0.5" y="0.5" width="1279" height="149" rx="12" fill="#140F14" stroke="#30202A" stroke-width="1" />
-  <rect x="1" y="1" width="1278" height="3" rx="1.5" fill="#E11D48" opacity="0.85" />
+    <defs>
+    <radialGradient id="ambRad-links-dark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E11D48" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#E11D48" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ambBorder-links-dark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF496C" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FF496C" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#FF496C" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="ambTopClip-links-dark">
+      <rect x="1" y="1" width="1278" height="3" rx="1.5" />
+    </clipPath>
+  </defs>
+  <rect x="0.5" y="0.5" width="1279" height="149" rx="12" fill="#140F14" stroke="#30202A" stroke-width="1" />
+  <ellipse class="ambient-radial" cx="666" cy="72" rx="461" ry="63" fill="url(#ambRad-links-dark)" />
+  <rect class="ambient-particle-a" style="animation-delay: 0s" x="154" y="33" width="2.5" height="2.5" rx="0.8" fill="#FF496C" />
+  <rect class="ambient-particle-b" style="animation-delay: 3.2s" x="435" y="123" width="2" height="2" rx="0.8" fill="#FF496C" />
+  <rect class="ambient-particle-a" style="animation-delay: 6.5s" x="742" y="24" width="2.5" height="2.5" rx="0.8" fill="#FF496C" />
+  <rect class="ambient-particle-b" style="animation-delay: 2.1s" x="1011" y="117" width="2" height="2" rx="0.8" fill="#FF496C" />
+  <rect class="ambient-particle-a" style="animation-delay: 8.4s" x="1178" y="48" width="2.5" height="2.5" rx="0.8" fill="#FF496C" />
+  <rect x="1" y="1" width="1278" height="3" rx="1.5" fill="#E11D48" opacity="0.65" />
+  <g clip-path="url(#ambTopClip-links-dark)">
+    <rect class="border-light" x="0" y="1" width="180" height="3" fill="url(#ambBorder-links-dark)" />
+  </g>
   <!-- Subtle corner brackets -->
-  <path d="M 1 11 L 1 1 L 11 1" fill="none" stroke="#FF496C" stroke-width="1.5" opacity="0.65" />
-  <path d="M 1269 1 L 1279 1 L 1279 11" fill="none" stroke="#FF496C" stroke-width="1.5" opacity="0.65" />
+  <path class="border-pulse" d="M 1 11 L 1 1 L 11 1" fill="none" stroke="#FF496C" stroke-width="1.5" />
+  <path class="border-pulse" d="M 1269 1 L 1279 1 L 1279 11" fill="none" stroke="#FF496C" stroke-width="1.5" />
   <g class="card-header">
     <rect x="28" y="24" width="8" height="8" rx="2" fill="#E11D48" />
     <text x="44" y="32" fill="#F4F4F5" font-size="13" font-weight="700" letter-spacing="1.8">CONNECT // LINKS</text>
@@ -245,7 +370,7 @@
     <text x="1252" y="32" text-anchor="end" fill="#FF496C" font-size="11" font-weight="600" letter-spacing="1">VERIFIED</text>
     <line x1="28" y1="58" x2="1252" y2="58" stroke="#30202A" stroke-width="1" />
   </g>
-    <line class="anim-trace" style="animation-delay: 0.1s" x1="36" y1="64" x2="1244" y2="64" stroke="#E11D48" stroke-width="1.2" opacity="0.55" />
+    <line class="anim-trace ambient-glow" style="animation-delay: 0.1s" x1="36" y1="64" x2="1244" y2="64" stroke="#E11D48" stroke-width="1.2" opacity="0.55" />
     <a href="https://github.com/0xHeisenbug" target="_blank">
         <g class="anim-line" style="animation-delay: 0.15s">
           <rect x="36.0" y="72" width="288.5" height="60" rx="8" fill="#19151B" stroke="#E11D48" stroke-width="1.3" opacity="1" />

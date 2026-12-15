@@ -47,17 +47,50 @@ export function renderIconPath(slug, { x = 0, y = 0, size = 20, fill = '#F4F4F5'
   return `<g transform="translate(${x.toFixed(2)}, ${y.toFixed(2)}) scale(${scale.toFixed(4)})"><path d="${icon.path}" fill="${fill}" /></g>`;
 }
 
-export function renderCardFrame({ width, height, theme, title, subtitle = '', tag = '' }) {
+export function renderCardFrame({ width, height, theme, title, subtitle = '', tag = '', cardId = 'card' }) {
   const r = 12;
   const cornerLen = 10;
   const cornerOffset = 1;
+  const uid = `${cardId}-${theme.name}`;
+
+  const particles = [
+    { x: Math.round(width * 0.12), y: Math.round(height * 0.22), cls: 'ambient-particle-a', delay: '0s', size: 2.5 },
+    { x: Math.round(width * 0.34), y: Math.round(height * 0.82), cls: 'ambient-particle-b', delay: '3.2s', size: 2 },
+    { x: Math.round(width * 0.58), y: Math.round(height * 0.16), cls: 'ambient-particle-a', delay: '6.5s', size: 2.5 },
+    { x: Math.round(width * 0.79), y: Math.round(height * 0.78), cls: 'ambient-particle-b', delay: '2.1s', size: 2 },
+    { x: Math.round(width * 0.92), y: Math.round(height * 0.32), cls: 'ambient-particle-a', delay: '8.4s', size: 2.5 }
+  ]
+    .map(
+      (p) =>
+        `<rect class="${p.cls}" style="animation-delay: ${p.delay}" x="${p.x}" y="${p.y}" width="${p.size}" height="${p.size}" rx="0.8" fill="${theme.accentBright}" />`
+    )
+    .join('\n  ');
 
   return `
+  <defs>
+    <radialGradient id="ambRad-${uid}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="${theme.accentPrimary}" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="${theme.accentPrimary}" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ambBorder-${uid}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${theme.accentBright}" stop-opacity="0" />
+      <stop offset="50%" stop-color="${theme.accentBright}" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="${theme.accentBright}" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="ambTopClip-${uid}">
+      <rect x="1" y="1" width="${width - 2}" height="3" rx="1.5" />
+    </clipPath>
+  </defs>
   <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="${r}" fill="${theme.card}" stroke="${theme.border}" stroke-width="1" />
-  <rect x="1" y="1" width="${width - 2}" height="3" rx="1.5" fill="${theme.accentPrimary}" opacity="0.85" />
+  <ellipse class="ambient-radial" cx="${Math.round(width * 0.52)}" cy="${Math.round(height * 0.48)}" rx="${Math.round(width * 0.36)}" ry="${Math.round(height * 0.42)}" fill="url(#ambRad-${uid})" />
+  ${particles}
+  <rect x="1" y="1" width="${width - 2}" height="3" rx="1.5" fill="${theme.accentPrimary}" opacity="0.65" />
+  <g clip-path="url(#ambTopClip-${uid})">
+    <rect class="border-light" x="0" y="1" width="180" height="3" fill="url(#ambBorder-${uid})" />
+  </g>
   <!-- Subtle corner brackets -->
-  <path d="M ${cornerOffset} ${cornerOffset + cornerLen} L ${cornerOffset} ${cornerOffset} L ${cornerOffset + cornerLen} ${cornerOffset}" fill="none" stroke="${theme.accentBright}" stroke-width="1.5" opacity="0.65" />
-  <path d="M ${width - cornerOffset - cornerLen} ${cornerOffset} L ${width - cornerOffset} ${cornerOffset} L ${width - cornerOffset} ${cornerOffset + cornerLen}" fill="none" stroke="${theme.accentBright}" stroke-width="1.5" opacity="0.65" />
+  <path class="border-pulse" d="M ${cornerOffset} ${cornerOffset + cornerLen} L ${cornerOffset} ${cornerOffset} L ${cornerOffset + cornerLen} ${cornerOffset}" fill="none" stroke="${theme.accentBright}" stroke-width="1.5" />
+  <path class="border-pulse" d="M ${width - cornerOffset - cornerLen} ${cornerOffset} L ${width - cornerOffset} ${cornerOffset} L ${width - cornerOffset} ${cornerOffset + cornerLen}" fill="none" stroke="${theme.accentBright}" stroke-width="1.5" />
   ${title ? renderCardHeader({ width, theme, title, subtitle, tag }) : ''}
   `.trim();
 }

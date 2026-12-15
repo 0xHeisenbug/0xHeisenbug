@@ -83,8 +83,73 @@
         filter: drop-shadow(0 0 1.5px rgba(225, 29, 72, 0.18));
       }
       50% {
-        filter: drop-shadow(0 0 4px rgba(225, 29, 72, 0.34));
+        filter: drop-shadow(0 0 4.5px rgba(225, 29, 72, 0.36));
       }
+    }
+
+    @keyframes ccAmbientRadial {
+      0%, 100% {
+        opacity: 0.05;
+        transform: translate(0px, 0px) scale(1);
+      }
+      50% {
+        opacity: 0.11;
+        transform: translate(26px, -10px) scale(1.06);
+      }
+    }
+
+    @keyframes ccParticleFloatA {
+      0%, 100% {
+        opacity: 0.14;
+        transform: translate(0px, 0px);
+      }
+      50% {
+        opacity: 0.42;
+        transform: translate(6px, -14px);
+      }
+    }
+
+    @keyframes ccParticleFloatB {
+      0%, 100% {
+        opacity: 0.12;
+        transform: translate(0px, 0px);
+      }
+      50% {
+        opacity: 0.36;
+        transform: translate(-8px, -11px);
+      }
+    }
+
+    @keyframes ccBorderLight {
+      0% {
+        transform: translateX(-220px);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.75;
+      }
+      80% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateX(1320px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes ccBorderPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.9; }
+    }
+
+    @keyframes ccCellPulse {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes ccAmbientGlow {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
     }
 
     @keyframes ccReveal {
@@ -162,7 +227,37 @@
     .name-group {
       animation:
         ccNameGlowBrief 0.8s ease-out 3.6s 1 forwards,
-        ccAmbientBreath 4.5s ease-in-out 4.4s infinite;
+        ccAmbientBreath 5.5s ease-in-out 4.4s infinite;
+    }
+
+    .ambient-radial {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ccAmbientRadial 22s ease-in-out infinite;
+    }
+
+    .ambient-particle-a {
+      animation: ccParticleFloatA 15s ease-in-out infinite;
+    }
+
+    .ambient-particle-b {
+      animation: ccParticleFloatB 19s ease-in-out infinite;
+    }
+
+    .border-light {
+      animation: ccBorderLight 11s linear infinite;
+    }
+
+    .border-pulse {
+      animation: ccBorderPulse 6s ease-in-out infinite;
+    }
+
+    .ambient-cell {
+      animation: ccCellPulse 12s ease-in-out infinite;
+    }
+
+    .ambient-glow {
+      animation: ccAmbientGlow 6.5s ease-in-out infinite;
     }
 
     .char-blur-px {
@@ -217,14 +312,21 @@
       .px-sq,
       .px-layer,
       .anim-line,
-      .anim-trace {
+      .anim-trace,
+      .ambient-cell,
+      .ambient-glow,
+      .border-pulse {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
         filter: none !important;
       }
       .char-blur-px,
-      .anim-sweep {
+      .anim-sweep,
+      .ambient-radial,
+      .ambient-particle-a,
+      .ambient-particle-b,
+      .border-light {
         animation: none !important;
         opacity: 0 !important;
       }
@@ -233,11 +335,34 @@
   <rect width="628" height="340" fill="#FFFFFF" rx="12" />
   <g class="section-enter" style="animation-delay: 0.05s">
     
-    <rect x="0.5" y="0.5" width="627" height="339" rx="12" fill="#FFF5F2" stroke="#EBD8D5" stroke-width="1" />
-  <rect x="1" y="1" width="626" height="3" rx="1.5" fill="#D7193F" opacity="0.85" />
+    <defs>
+    <radialGradient id="ambRad-stats-light" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D7193F" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#D7193F" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ambBorder-stats-light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F04462" stop-opacity="0" />
+      <stop offset="50%" stop-color="#F04462" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#F04462" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="ambTopClip-stats-light">
+      <rect x="1" y="1" width="626" height="3" rx="1.5" />
+    </clipPath>
+  </defs>
+  <rect x="0.5" y="0.5" width="627" height="339" rx="12" fill="#FFF5F2" stroke="#EBD8D5" stroke-width="1" />
+  <ellipse class="ambient-radial" cx="327" cy="163" rx="226" ry="143" fill="url(#ambRad-stats-light)" />
+  <rect class="ambient-particle-a" style="animation-delay: 0s" x="75" y="75" width="2.5" height="2.5" rx="0.8" fill="#F04462" />
+  <rect class="ambient-particle-b" style="animation-delay: 3.2s" x="214" y="279" width="2" height="2" rx="0.8" fill="#F04462" />
+  <rect class="ambient-particle-a" style="animation-delay: 6.5s" x="364" y="54" width="2.5" height="2.5" rx="0.8" fill="#F04462" />
+  <rect class="ambient-particle-b" style="animation-delay: 2.1s" x="496" y="265" width="2" height="2" rx="0.8" fill="#F04462" />
+  <rect class="ambient-particle-a" style="animation-delay: 8.4s" x="578" y="109" width="2.5" height="2.5" rx="0.8" fill="#F04462" />
+  <rect x="1" y="1" width="626" height="3" rx="1.5" fill="#D7193F" opacity="0.65" />
+  <g clip-path="url(#ambTopClip-stats-light)">
+    <rect class="border-light" x="0" y="1" width="180" height="3" fill="url(#ambBorder-stats-light)" />
+  </g>
   <!-- Subtle corner brackets -->
-  <path d="M 1 11 L 1 1 L 11 1" fill="none" stroke="#F04462" stroke-width="1.5" opacity="0.65" />
-  <path d="M 617 1 L 627 1 L 627 11" fill="none" stroke="#F04462" stroke-width="1.5" opacity="0.65" />
+  <path class="border-pulse" d="M 1 11 L 1 1 L 11 1" fill="none" stroke="#F04462" stroke-width="1.5" />
+  <path class="border-pulse" d="M 617 1 L 627 1 L 627 11" fill="none" stroke="#F04462" stroke-width="1.5" />
   <g class="card-header">
     <rect x="28" y="24" width="8" height="8" rx="2" fill="#D7193F" />
     <text x="44" y="32" fill="#181116" font-size="13" font-weight="700" letter-spacing="1.8">GITHUB STATS</text>
