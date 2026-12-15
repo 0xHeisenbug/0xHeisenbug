@@ -174,10 +174,13 @@ async function main() {
       const strippedAmbient = xml
         .replace(/ccAmbientBreath[^;]*;/g, '')
         .replace(/ccAmbientRadial[^;]*;/g, '')
+        .replace(/ccGridScan[^;]*;/g, '')
         .replace(/ccParticleFloat[AB][^;]*;/g, '')
         .replace(/ccBorderLight[^;]*;/g, '')
         .replace(/ccBorderPulse[^;]*;/g, '')
         .replace(/ccCellPulse[^;]*;/g, '')
+        .replace(/ccStackFloat[^;]*;/g, '')
+        .replace(/ccStatsPulse[^;]*;/g, '')
         .replace(/ccAmbientGlow[^;]*;/g, '');
       const hasForbiddenInfinite = strippedAmbient.includes('infinite');
       const ids = [...xml.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);

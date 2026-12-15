@@ -63,7 +63,7 @@ export function renderHeaderCard({ config, theme, portrait }) {
     </g>
   `;
 
-  // Phase 2 (1.0-2.0s): Visual elements (40x40 portrait + supporting panels & pills)
+  // Phase 2 (0.25-0.95s): Visual elements (40x40 portrait + supporting panels & pills)
   const portraitOriginX = 44;
   const portraitOriginY = 40;
   const portraitCell = 7;
@@ -71,13 +71,13 @@ export function renderHeaderCard({ config, theme, portrait }) {
   const portraitSize = 40 * (portraitCell + portraitGap) - portraitGap; // 338.5
 
   const portraitFrame = `
-    <g class="anim-line" style="animation-delay: 0.95s">
+    <g class="anim-line" style="animation-delay: 0.25s">
       <rect x="${portraitOriginX - 10}" y="${portraitOriginY - 10}" width="${(portraitSize + 20).toFixed(1)}" height="${(portraitSize + 20).toFixed(1)}" rx="10" fill="${theme.background}" stroke="${theme.border}" stroke-width="1" />
       <text x="${portraitOriginX}" y="${portraitOriginY - 16}" fill="${theme.textSecondary}" font-size="10" font-weight="600" letter-spacing="1.4">ID // 40x40 PIXEL PORTRAIT</text>
     </g>
   `;
 
-  // Portrait squares reveal during Phase 2 (1.0s .. 1.95s)
+  // Portrait squares reveal during 0.25s .. 0.85s
   const portraitRaw = renderPixelMatrix({
     matrix: portrait.matrix,
     originX: portraitOriginX,
@@ -90,12 +90,12 @@ export function renderHeaderCard({ config, theme, portrait }) {
     renderEmpty: true,
     animate: true,
     delayMode: 'diagonal',
-    maxDelaySec: 0.95,
+    maxDelaySec: 0.55,
     seed: 101
-  }).replace(/animation-delay:\s*([\d.]+)s/g, (_, d) => `animation-delay: ${(1.0 + Number(d)).toFixed(2)}s`);
+  }).replace(/animation-delay:\s*([\d.]+)s/g, (_, d) => `animation-delay: ${(0.25 + Number(d)).toFixed(2)}s`);
   const portraitSvg = portraitRaw;
 
-  // Phase 3 (2.2-4.5s): NAME REVEAL LAST — Square Blur Formation -> Sharp Character Reveal
+  // Phase 3 (0.70-1.50s): NAME REVEAL — Square Blur Formation -> Sharp Character Reveal
   const rightX = 426;
   const charBitmaps = textToCharacterBitmaps(config.identity.displayName);
   const nameCell = 9.5;
@@ -106,8 +106,8 @@ export function renderHeaderCard({ config, theme, portrait }) {
   const blurGroups = [];
   const charGroups = charBitmaps.map((item, charIdx) => {
     const charX = rightX + item.startCol * nameStep;
-    const blurDelay = (1.95 + charIdx * 0.12).toFixed(2);
-    const charDelay = (2.25 + charIdx * 0.12).toFixed(2);
+    const blurDelay = (0.70 + charIdx * 0.05).toFixed(2);
+    const charDelay = (0.85 + charIdx * 0.05).toFixed(2);
     const blurRects = [];
     const rects = [];
     for (let r = 0; r < item.rows; r++) {
@@ -148,7 +148,7 @@ export function renderHeaderCard({ config, theme, portrait }) {
       const row = Math.floor(idx / 3);
       const px = rightX + col * (pillW + pillGapX);
       const py = pillsStartY + row * (pillH + pillGapY);
-      const delay = (1.2 + idx * 0.09).toFixed(2);
+      const delay = (0.45 + idx * 0.06).toFixed(2);
       return `
       <g class="anim-line" style="animation-delay: ${delay}s">
         <rect x="${px}" y="${py}" width="${pillW}" height="${pillH}" rx="6" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1" />
@@ -180,11 +180,11 @@ export function renderHeaderCard({ config, theme, portrait }) {
     ${portraitFrame}
     ${portraitSvg}
     <g>
-      <text class="anim-line" style="animation-delay: 1.05s" x="${rightX}" y="42" fill="${theme.accentBright}" font-size="11" font-weight="700" letter-spacing="2">@${escapeXml(config.identity.username.toUpperCase())} // CRIMSON CYBER PORTFOLIO</text>
-      <text class="anim-line" style="animation-delay: 1.15s" x="${rightX}" y="${taglineY}" fill="${theme.accentBright}" font-size="15" font-weight="700" letter-spacing="2.2">${escapeXml(config.identity.tagline)}</text>
-      <text class="anim-line" style="animation-delay: 1.25s" x="${rightX}" y="${bioY}" fill="${theme.textSecondary}" font-size="14" font-weight="400">${escapeXml(config.identity.bio)}</text>
+      <text class="anim-line" style="animation-delay: 0.30s" x="${rightX}" y="42" fill="${theme.accentBright}" font-size="11" font-weight="700" letter-spacing="2">@${escapeXml(config.identity.username.toUpperCase())} // CRIMSON CYBER PORTFOLIO</text>
+      <text class="anim-line" style="animation-delay: 0.38s" x="${rightX}" y="${taglineY}" fill="${theme.accentBright}" font-size="15" font-weight="700" letter-spacing="2.2">${escapeXml(config.identity.tagline)}</text>
+      <text class="anim-line" style="animation-delay: 0.44s" x="${rightX}" y="${bioY}" fill="${theme.textSecondary}" font-size="14" font-weight="400">${escapeXml(config.identity.bio)}</text>
       ${pillsSvg}
-      <text class="anim-line" style="animation-delay: 1.95s" x="${rightX}" y="376" fill="${theme.textSecondary}" font-size="11">STATUS: <tspan fill="${theme.accentBright}" font-weight="700">ONLINE</tspan>  |  MODE: <tspan fill="${theme.textPrimary}">AUTONOMOUS ENGINEERING</tspan></text>
+      <text class="anim-line" style="animation-delay: 0.90s" x="${rightX}" y="376" fill="${theme.textSecondary}" font-size="11">STATUS: <tspan fill="${theme.accentBright}" font-weight="700">ONLINE</tspan>  |  MODE: <tspan fill="${theme.textPrimary}">AUTONOMOUS ENGINEERING</tspan></text>
       ${nameSvg}
     </g>
   `;
@@ -196,7 +196,8 @@ export function renderHeaderCard({ config, theme, portrait }) {
     fontFamily,
     styles,
     body,
-    title: `${config.identity.displayName} Header`
+    title: `${config.identity.displayName} Header`,
+    entranceDelaySec: 0
   });
 }
 
@@ -212,13 +213,13 @@ export function renderAboutCard({ config, theme }) {
   const lastY = startY + Math.max(0, entries.length - 1) * rowH;
 
   const branchLine = entries.length > 1
-    ? `<line class="anim-line" style="animation-delay: 0.2s" x1="${lineX}" y1="${startY}" x2="${lineX}" y2="${lastY}" stroke="${theme.accentPrimary}" stroke-width="2.5" stroke-linecap="round" />`
+    ? `<line class="anim-line" style="animation-delay: 1.55s" x1="${lineX}" y1="${startY}" x2="${lineX}" y2="${lastY}" stroke="${theme.accentPrimary}" stroke-width="2.5" stroke-linecap="round" />`
     : '';
 
   const rowsSvg = entries
     .map((entry, idx) => {
       const y = startY + idx * rowH;
-      const delay = (0.3 + idx * 0.25).toFixed(2);
+      const delay = (1.60 + idx * 0.14).toFixed(2);
       const isHead = idx === 0;
       const refBadge = entry.ref
         ? `<rect x="158" y="${y - 13}" width="${Math.max(76, entry.ref.length * 7.8 + 16)}" height="20" rx="4" fill="${isHead ? theme.accentPrimary : theme.surface}" stroke="${isHead ? theme.accentBright : theme.border}" stroke-width="1" />
@@ -257,7 +258,8 @@ export function renderAboutCard({ config, theme }) {
     fontFamily,
     styles,
     body,
-    title: 'About — Git History'
+    title: 'About — Git History',
+    entranceDelaySec: 1.5
   });
 }
 
@@ -281,19 +283,21 @@ export function renderStackCard({ config, theme }) {
       const row = Math.floor(idx / cols);
       const x = startX + col * (tileW + gapX);
       const y = startY + row * (tileH + gapY);
-      const delay = (0.12 + idx * 0.08).toFixed(2);
+      const delay = (2.10 + idx * 0.05).toFixed(2);
       const iconFill =
         theme.name === 'dark'
           ? (item.colorDark || theme.textPrimary)
           : (item.colorLight || theme.textPrimary);
 
       return `
-      <g class="px-sq" style="animation-delay: ${delay}s">
-        <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="8" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1" />
-        <rect x="${x + 10}" y="${y + 10}" width="5" height="5" rx="1" fill="${iconFill}" />
-        ${renderIconPath(item.slug, { x: x + (tileW - 28) / 2, y: y + 20, size: 28, fill: iconFill })}
-        <text x="${x + tileW / 2}" y="${y + 72}" text-anchor="middle" fill="${theme.textPrimary}" font-size="12" font-weight="700">${escapeXml(item.name)}</text>
-        <text x="${x + tileW / 2}" y="${y + 90}" text-anchor="middle" fill="${theme.textSecondary}" font-size="10">${escapeXml(item.category)}</text>
+      <g class="stack-float" style="animation-delay: ${(idx * 0.22).toFixed(2)}s">
+        <g class="px-sq" style="animation-delay: ${delay}s">
+          <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="8" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1" />
+          <rect class="ambient-glow" x="${x + 10}" y="${y + 10}" width="5" height="5" rx="1" fill="${iconFill}" />
+          ${renderIconPath(item.slug, { x: x + (tileW - 28) / 2, y: y + 20, size: 28, fill: iconFill })}
+          <text x="${x + tileW / 2}" y="${y + 72}" text-anchor="middle" fill="${theme.textPrimary}" font-size="12" font-weight="700">${escapeXml(item.name)}</text>
+          <text x="${x + tileW / 2}" y="${y + 90}" text-anchor="middle" fill="${theme.textSecondary}" font-size="10">${escapeXml(item.category)}</text>
+        </g>
       </g>`;
     })
     .join('\n');
@@ -317,7 +321,8 @@ export function renderStackCard({ config, theme }) {
     fontFamily,
     styles,
     body,
-    title: 'Technology Stack'
+    title: 'Technology Stack',
+    entranceDelaySec: 2.05
   });
 }
 
@@ -345,9 +350,9 @@ export function renderStatsCard({ config, theme }) {
   const startX = 68;
   const baseY = 266;
 
-  // Base foundation layer appears first
+  // Base foundation layer appears first (3.0s)
   const baseLayer = `
-    <line class="anim-line" style="animation-delay: 0.12s" x1="36" y1="${baseY + 4}" x2="${width - 36}" y2="${baseY + 4}" stroke="${theme.border}" stroke-width="1.5" />
+    <line class="anim-line" style="animation-delay: 3.05s" x1="36" y1="${baseY + 4}" x2="${width - 36}" y2="${baseY + 4}" stroke="${theme.border}" stroke-width="1.5" />
   `;
 
   const towersSvg = metrics
@@ -364,8 +369,8 @@ export function renderStatsCard({ config, theme }) {
         const isActive = b < activeBlocks;
         const level = Math.min(7, 2 + Math.floor((b / maxBlocks) * 5));
         const fill = isActive ? theme.heatmap[level] : theme.emptySquare;
-        // Layer-by-layer bottom-to-top reveal (0.28s .. 1.36s)
-        const delay = (0.28 + b * 0.12).toFixed(2);
+        // Staggered column + layer-by-layer bottom-to-top reveal (3.15s .. 4.15s)
+        const delay = (3.15 + idx * 0.14 + b * 0.05).toFixed(2);
         const cls = isActive ? ' class="px-layer"' : '';
         const st = isActive ? ` style="animation-delay: ${delay}s"` : '';
         const edge = isActive ? ` stroke="${theme.accentBright}" stroke-opacity="0.32" stroke-width="0.8"` : '';
@@ -374,11 +379,11 @@ export function renderStatsCard({ config, theme }) {
         );
       }
 
-      const labelDelay = (1.55 + idx * 0.08).toFixed(2);
+      const labelDelay = (3.95 + idx * 0.1).toFixed(2);
       return `
       <g>
         ${blocks.join('\n')}
-        <text class="anim-line" style="animation-delay: ${labelDelay}s" x="${cx}" y="${baseY + 24}" text-anchor="middle" fill="${theme.textPrimary}" font-size="14" font-weight="700">${escapeXml(formatNumber(m.value))}</text>
+        <text class="anim-line stats-pulse" style="animation-delay: ${labelDelay}s" x="${cx}" y="${baseY + 24}" text-anchor="middle" fill="${theme.textPrimary}" font-size="14" font-weight="700">${escapeXml(formatNumber(m.value))}</text>
         <text class="anim-line" style="animation-delay: ${labelDelay}s" x="${cx}" y="${baseY + 42}" text-anchor="middle" fill="${theme.textSecondary}" font-size="10.5" font-weight="600">${escapeXml(m.label)}</text>
       </g>`;
     })
@@ -395,7 +400,7 @@ export function renderStatsCard({ config, theme }) {
     })}
     ${baseLayer}
     ${towersSvg}
-    <text class="anim-line" style="animation-delay: 1.95s" x="${width / 2}" y="324" text-anchor="middle" fill="${theme.textSecondary}" font-size="10.5">LOGARITHMIC PIXEL TOWER SCALE • ${escapeXml(demoLabel)}</text>
+    <text class="anim-line" style="animation-delay: 4.35s" x="${width / 2}" y="324" text-anchor="middle" fill="${theme.textSecondary}" font-size="10.5">LOGARITHMIC PIXEL TOWER SCALE • ${escapeXml(demoLabel)}</text>
   `;
 
   return wrapSvg({
@@ -405,7 +410,8 @@ export function renderStatsCard({ config, theme }) {
     fontFamily,
     styles,
     body,
-    title: 'GitHub Statistics (Demo Data)'
+    title: 'GitHub Statistics (Demo Data)',
+    entranceDelaySec: 3.0
   });
 }
 
@@ -443,9 +449,9 @@ export function renderLanguagesCard({ config, theme }) {
       const y = gridOriginY + r * (cell + gap);
       const fill = cells[idx] ?? theme.emptySquare;
       const active = Boolean(cells[idx]);
-      const delay = (0.12 + (r * 10 + c) * 0.015).toFixed(2);
+      const delay = (4.55 + (r * 10 + c) * 0.008).toFixed(2);
       const cls = active
-        ? (idx % 7 === 0 ? ` class="px-sq ambient-cell"` : ` class="px-sq"`)
+        ? (idx % 3 === 0 ? ` class="px-sq ambient-cell"` : ` class="px-sq"`)
         : '';
       squares.push(
         `<rect${cls}${active ? ` style="animation-delay: ${delay}s"` : ''} x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}" opacity="${active ? '1' : '0.5'}" />`
@@ -464,7 +470,7 @@ export function renderLanguagesCard({ config, theme }) {
           ? (src?.colorDark || getLanguageShade(lang.index, theme))
           : (src?.colorLight || getLanguageShade(lang.index, theme));
       return `
-      <g class="anim-line" style="animation-delay: ${(0.3 + idx * 0.12).toFixed(2)}s">
+      <g class="anim-line" style="animation-delay: ${(4.65 + idx * 0.09).toFixed(2)}s">
         <rect x="${legendX}" y="${y - 10}" width="12" height="12" rx="3" fill="${color}" />
         <text x="${legendX + 20}" y="${y}" fill="${theme.textPrimary}" font-size="12.5" font-weight="600">${escapeXml(truncate(lang.name, 16))}</text>
         <text x="${width - 34}" y="${y}" text-anchor="end" fill="${theme.textSecondary}" font-size="12" font-weight="600">${lang.percentage.toFixed(0)}%</text>
@@ -492,7 +498,8 @@ export function renderLanguagesCard({ config, theme }) {
     fontFamily,
     styles,
     body,
-    title: 'Programming Languages (Demo Data)'
+    title: 'Programming Languages (Demo Data)',
+    entranceDelaySec: 4.5
   });
 }
 
@@ -573,9 +580,9 @@ export function renderStreakCard({ config, theme }) {
       const inLongest = idx >= longestStartIdx && idx <= longestEndIdx;
       const fill = lvl === 0 ? theme.emptySquare : theme.heatmap[lvl];
       const stroke = inLongest ? ` stroke="${theme.textPrimary}" stroke-width="1.1"` : '';
-      const delay = (0.1 + (w / 53) * 1.4).toFixed(2);
+      const delay = (5.10 + (w / 53) * 0.85).toFixed(2);
       const cls = lvl > 0
-        ? (lvl >= 6 && idx % 5 === 0 ? ` class="px-sq ambient-cell" style="animation-delay: ${delay}s"` : ` class="px-sq" style="animation-delay: ${delay}s"`)
+        ? (lvl >= 4 && idx % 3 === 0 ? ` class="px-sq ambient-cell" style="animation-delay: ${delay}s"` : ` class="px-sq" style="animation-delay: ${delay}s"`)
         : '';
       gridSquares.push(
         `<rect${cls} x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}"${stroke} opacity="${lvl === 0 ? '0.55' : '1'}" />`
@@ -603,7 +610,8 @@ export function renderStreakCard({ config, theme }) {
     fontFamily,
     styles,
     body,
-    title: 'Contribution Streak Calendar (Demo Data)'
+    title: 'Contribution Streak Calendar (Demo Data)',
+    entranceDelaySec: 5.05
   });
 }
 
@@ -709,7 +717,7 @@ export function renderProjectsCard({ config, theme }) {
       const x = startX + col * (halfW + gapX);
       const y = startY + row * (cardH + gapY);
       const cardW = isFullRow ? fullW : halfW;
-      const delay = (0.18 + idx * 0.14).toFixed(2);
+      const delay = (6.05 + idx * 0.30).toFixed(2);
       const stack = (repo.stack ?? []).slice(0, 4);
 
       const textX = x + 120;
@@ -727,7 +735,9 @@ export function renderProjectsCard({ config, theme }) {
       return `
         <g class="anim-line" style="animation-delay: ${delay}s">
           <rect x="${x}" y="${y}" width="${cardW}" height="${cardH}" rx="10" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1" />
-          ${renderProjectVisual(repo.visual, x + 18, y + 30, theme)}
+          <g class="ambient-glow" style="animation-delay: ${(idx * 0.4).toFixed(2)}s">
+            ${renderProjectVisual(repo.visual, x + 18, y + 30, theme)}
+          </g>
           <text x="${textX}" y="${y + 34}" fill="${theme.accentBright}" font-size="11" font-weight="700" letter-spacing="1">${escapeXml(repo.code || `0${idx + 1}`)} // ${escapeXml(repo.category || 'CONCEPT')}</text>
           <text x="${textX}" y="${y + 58}" fill="${theme.textPrimary}" font-size="16" font-weight="700">${escapeXml(repo.name)}</text>
           <text x="${x + cardW - 18}" y="${y + 34}" text-anchor="end" fill="${theme.textSecondary}" font-size="10.5" font-weight="600">CONCEPT</text>
@@ -757,7 +767,8 @@ export function renderProjectsCard({ config, theme }) {
     fontFamily,
     styles,
     body,
-    title: 'Featured Concept Projects'
+    title: 'Featured Concept Projects',
+    entranceDelaySec: 6.0
   });
 }
 
@@ -778,13 +789,15 @@ export function renderLinksCard({ config, theme }) {
     .map((item, idx) => {
       const x = marginX + idx * (btnW + gap);
       const hasUrl = Boolean(item.url && item.url.trim());
-      const delay = (0.15 + idx * 0.1).toFixed(2);
+      const delay = (8.05 + idx * 0.12).toFixed(2);
       const subText = hasUrl ? (item.handle || item.url) : 'NOT CONFIGURED';
 
       const inner = `
         <g class="anim-line" style="animation-delay: ${delay}s">
           <rect x="${x.toFixed(1)}" y="${y}" width="${btnW.toFixed(1)}" height="${btnH}" rx="8" fill="${theme.surface}" stroke="${hasUrl ? theme.accentPrimary : theme.border}" stroke-width="${hasUrl ? '1.3' : '1'}" opacity="${hasUrl ? '1' : '0.65'}" />
-          ${renderIconPath(item.slug, { x: x + 16, y: y + 18, size: 24, fill: hasUrl ? theme.accentBright : theme.textSecondary })}
+          <g class="ambient-glow" style="animation-delay: ${(idx * 0.35).toFixed(2)}s">
+            ${renderIconPath(item.slug, { x: x + 16, y: y + 18, size: 24, fill: hasUrl ? theme.accentBright : theme.textSecondary })}
+          </g>
           <text x="${(x + 50).toFixed(1)}" y="${y + 27}" fill="${theme.textPrimary}" font-size="13" font-weight="700">${escapeXml(item.label)}</text>
           <text x="${(x + 50).toFixed(1)}" y="${y + 45}" fill="${theme.textSecondary}" font-size="10.5">${escapeXml(truncate(subText, 20))}</text>
         </g>
@@ -794,7 +807,7 @@ export function renderLinksCard({ config, theme }) {
     })
     .join('\n');
 
-  const connectionTrace = `<line class="anim-trace ambient-glow" style="animation-delay: 0.1s" x1="${marginX}" y1="64" x2="${width - marginX}" y2="64" stroke="${theme.accentPrimary}" stroke-width="1.2" opacity="0.55" />`;
+  const connectionTrace = `<line class="anim-trace ambient-glow" style="animation-delay: 8.02s" x1="${marginX}" y1="64" x2="${width - marginX}" y2="64" stroke="${theme.accentPrimary}" stroke-width="1.2" opacity="0.55" />`;
 
   const body = `
     ${renderCardFrame({
@@ -816,7 +829,8 @@ export function renderLinksCard({ config, theme }) {
     fontFamily,
     styles,
     body,
-    title: 'Social Links'
+    title: 'Social Links',
+    entranceDelaySec: 8.0
   });
 }
 
@@ -833,16 +847,16 @@ export function renderFooterCard({ config, theme }) {
 
   const progressSquares = Array.from({ length: squaresCount }, (_, i) => {
     const x = barX + i * (sqSize + sqGap);
-    const delay = (0.15 + i * 0.06).toFixed(2);
+    const delay = (8.65 + i * 0.025).toFixed(2);
     const level = Math.min(7, 2 + Math.floor((i / squaresCount) * 5));
-    return `<rect class="px-sq" style="animation-delay: ${delay}s" x="${x}" y="${barY}" width="${sqSize}" height="${sqSize}" rx="3" fill="${theme.heatmap[level]}" />`;
+    return `<rect class="px-sq ambient-glow" style="animation-delay: ${delay}s" x="${x}" y="${barY}" width="${sqSize}" height="${sqSize}" rx="3" fill="${theme.heatmap[level]}" />`;
   }).join('\n');
 
   const body = `
     ${renderCardFrame({ width, height, theme, cardId: 'footer' })}
     <text x="36" y="65" fill="${theme.accentBright}" font-size="14" font-weight="700">&gt; git push origin main</text>
     ${progressSquares}
-    <text class="anim-line" style="animation-delay: 1.65s" x="${width - 36}" y="65" text-anchor="end" fill="${theme.textPrimary}" font-size="13.5" font-weight="700">Everything up-to-date</text>
+    <text class="anim-line" style="animation-delay: 9.25s" x="${width - 36}" y="65" text-anchor="end" fill="${theme.textPrimary}" font-size="13.5" font-weight="700">Everything up-to-date</text>
   `;
 
   return wrapSvg({
@@ -852,6 +866,7 @@ export function renderFooterCard({ config, theme }) {
     fontFamily,
     styles,
     body,
-    title: 'Terminal Footer'
+    title: 'Terminal Footer',
+    entranceDelaySec: 8.6
   });
 }
