@@ -1,0 +1,18 @@
+{
+  "username": "0xHeisenbug",
+  "fetchedAt": "2026-12-15T18:58:49.506Z",
+  "authenticated": false,
+  "isSampleData": true,
+  "statusMessage": "GITHUB_TOKEN / GH_TOKEN not set; local unauthenticated mode.",
+  "stats": null,
+  "languages": [],
+  "calendar": {
+    "totalContributions": null,
+    "currentStreak": null,
+    "longestStreak": null,
+    "longestStreakRange": null,
+    "currentStreakRange": null,
+    "weeks": []
+  },
+  "featuredRepositories": []
+}

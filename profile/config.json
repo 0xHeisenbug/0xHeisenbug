@@ -1,0 +1,260 @@
+{
+  "identity": {
+    "username": "0xHeisenbug",
+    "displayName": "0xHEISENBUG",
+    "bio": "Building intelligent apps with code, AI & curiosity.",
+    "tagline": "BUILDING INTELLIGENT FUTURES.",
+    "location": "",
+    "email": "",
+    "positioning": [
+      "Full-Stack Development",
+      "Artificial Intelligence",
+      "Machine Learning",
+      "AI Application Development",
+      "Automation",
+      "Software Engineering"
+    ]
+  },
+  "photo": {
+    "sourcePath": "fotogw/gw.png",
+    "generatedDir": "profile/generated",
+    "gridSize": 40,
+    "crop": {
+      "mode": "ratio",
+      "leftRatio": 0.14,
+      "topRatio": 0.23,
+      "sizeRatio": 0.72
+    },
+    "processing": {
+      "contrast": 1.28,
+      "brightness": 1.04,
+      "gamma": 1.05,
+      "sharpenSigma": 1.1,
+      "backgroundThreshold": 0.12
+    }
+  },
+  "themes": {
+    "dark": {
+      "name": "dark",
+      "background": "#09090D",
+      "card": "#140F14",
+      "surface": "#19151B",
+      "border": "#30202A",
+      "textPrimary": "#F4F4F5",
+      "textSecondary": "#A1A1AA",
+      "accentPrimary": "#E11D48",
+      "accentBright": "#FF496C",
+      "accentDark": "#7F1D35",
+      "emptySquare": "#19151B",
+      "heatmap": [
+        "#19151B",
+        "#3A1220",
+        "#5C162B",
+        "#7F1D35",
+        "#A81D3E",
+        "#E11D48",
+        "#FF496C",
+        "#FF859D"
+      ]
+    },
+    "light": {
+      "name": "light",
+      "background": "#FFFFFF",
+      "card": "#FFF5F2",
+      "surface": "#F9ECEA",
+      "border": "#EBD8D5",
+      "textPrimary": "#181116",
+      "textSecondary": "#776A70",
+      "accentPrimary": "#D7193F",
+      "accentBright": "#F04462",
+      "accentDark": "#9A122E",
+      "emptySquare": "#F3E5E5",
+      "heatmap": [
+        "#F3E5E5",
+        "#F7D0D6",
+        "#F4A8B4",
+        "#F07A8E",
+        "#F04462",
+        "#D7193F",
+        "#A81230",
+        "#7A0D23"
+      ]
+    }
+  },
+  "typography": {
+    "fontFamily": "'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+  },
+  "animation": {
+    "cycleDurationSec": 12,
+    "buildEndPct": 22,
+    "holdEndPct": 82,
+    "clearEndPct": 92
+  },
+  "layout": {
+    "width": 1280,
+    "halfWidth": 628,
+    "cards": {
+      "header": { "width": 1280, "height": 420 },
+      "about": { "width": 1280, "height": 340 },
+      "stack": { "width": 1280, "height": 340 },
+      "stats": { "width": 628, "height": 340 },
+      "languages": { "width": 628, "height": 340 },
+      "streak": { "width": 1280, "height": 340 },
+      "projects": { "width": 1280, "height": 580 },
+      "links": { "width": 1280, "height": 150 },
+      "footer": { "width": 1280, "height": 120 }
+    }
+  },
+  "about": {
+    "branch": "main",
+    "entries": [
+      {
+        "hash": "0x9f4a2c",
+        "ref": "HEAD -> main",
+        "date": "2026",
+        "message": "feat(ai): Building intelligent apps with code, AI & curiosity"
+      },
+      {
+        "hash": "0x7c1e8b",
+        "ref": "origin/ai",
+        "date": "2025",
+        "message": "feat(ml): Engineering AI-powered applications & automation pipelines"
+      },
+      {
+        "hash": "0x4a8d3f",
+        "ref": "",
+        "date": "2024",
+        "message": "build(fullstack): Architecting full-stack web & cross-platform apps"
+      },
+      {
+        "hash": "0x1e00a1",
+        "ref": "init",
+        "date": "2023",
+        "message": "chore(core): Initialized software engineering & systems journey"
+      }
+    ]
+  },
+  "stack": [
+    { "name": "Python", "slug": "python", "category": "AI / ML", "colorDark": "#3776AB", "colorLight": "#2B5B84" },
+    { "name": "TensorFlow", "slug": "tensorflow", "category": "AI / ML", "colorDark": "#FF6F00", "colorLight": "#E65100" },
+    { "name": "PyTorch", "slug": "pytorch", "category": "AI / ML", "colorDark": "#EE4C2C", "colorLight": "#D9381E" },
+    { "name": "JavaScript", "slug": "javascript", "category": "Web Dev", "colorDark": "#F7DF1E", "colorLight": "#C9A200" },
+    { "name": "Next.js", "slug": "nextdotjs", "category": "Web Dev", "colorDark": "#FFFFFF", "colorLight": "#181116" },
+    { "name": "Node.js", "slug": "nodedotjs", "category": "Web Dev", "colorDark": "#5FA04E", "colorLight": "#337A22" },
+    { "name": "Rust", "slug": "rust", "category": "Web Dev", "colorDark": "#F74C00", "colorLight": "#B7410E" },
+    { "name": "Axum", "slug": "axum", "category": "Web Dev", "colorDark": "#FF496C", "colorLight": "#D7193F" },
+    { "name": "Supabase", "slug": "supabase", "category": "Web Dev", "colorDark": "#3ECF8E", "colorLight": "#109862" },
+    { "name": "PostgreSQL", "slug": "postgresql", "category": "Web Dev", "colorDark": "#4169E1", "colorLight": "#336791" },
+    { "name": "Tailwind CSS", "slug": "tailwindcss", "category": "Web Dev", "colorDark": "#38BDF8", "colorLight": "#0284C7" },
+    { "name": "Docker", "slug": "docker", "category": "Web Dev", "colorDark": "#2496ED", "colorLight": "#0DB7ED" },
+    { "name": "Flutter", "slug": "flutter", "category": "App Dev", "colorDark": "#42A5F5", "colorLight": "#02569B" },
+    { "name": "Kotlin", "slug": "kotlin", "category": "App Dev", "colorDark": "#7F52FF", "colorLight": "#6B42E0" },
+    { "name": "Java", "slug": "java", "category": "App Dev", "colorDark": "#F89820", "colorLight": "#D97706" },
+    { "name": "Firebase", "slug": "firebase", "category": "App Dev", "colorDark": "#FFCA28", "colorLight": "#DD2C00" }
+  ],
+  "dummyData": {
+    "stats": {
+      "label": "DEMO DATA",
+      "publicRepos": 24,
+      "totalContributions": 1284,
+      "starsReceived": 156,
+      "pullRequests": 42,
+      "issues": 18
+    },
+    "languages": {
+      "label": "DEMO DATA",
+      "items": [
+        { "name": "JavaScript", "percentage": 30, "colorDark": "#F7DF1E", "colorLight": "#C9A200" },
+        { "name": "Python", "percentage": 25, "colorDark": "#3776AB", "colorLight": "#2B5B84" },
+        { "name": "Java", "percentage": 15, "colorDark": "#F89820", "colorLight": "#D97706" },
+        { "name": "Kotlin", "percentage": 12, "colorDark": "#7F52FF", "colorLight": "#6B42E0" },
+        { "name": "Rust", "percentage": 10, "colorDark": "#F74C00", "colorLight": "#B7410E" },
+        { "name": "SQL", "percentage": 8, "colorDark": "#3ECF8E", "colorLight": "#109862" }
+      ]
+    },
+    "streak": {
+      "label": "DEMO DATA",
+      "totalContributions": 1284,
+      "currentStreak": 12,
+      "longestStreak": 37,
+      "currentStreakLabel": "12 days (demo)",
+      "longestStreakLabel": "37 days (demo)"
+    }
+  },
+  "projects": {
+    "maxCount": 5,
+    "label": "CONCEPT PROJECTS",
+    "dummy": [
+      {
+        "code": "01",
+        "name": "NEXUS.AI",
+        "category": "AI / Machine Learning",
+        "description": "Intelligent AI ecosystem for next-generation applications.",
+        "stack": ["Python", "PyTorch", "FastAPI"],
+        "visual": "neural"
+      },
+      {
+        "code": "02",
+        "name": "VOIDSTACK",
+        "category": "Full-Stack Development",
+        "description": "Modular full-stack architecture built for scalable digital products.",
+        "stack": ["JavaScript", "Next.js", "Node.js", "PostgreSQL"],
+        "visual": "terminal"
+      },
+      {
+        "code": "03",
+        "name": "AETHER OS",
+        "category": "Application Development",
+        "description": "Conceptual cross-platform application ecosystem.",
+        "stack": ["Flutter", "Kotlin", "Java"],
+        "visual": "mobile"
+      },
+      {
+        "code": "04",
+        "name": "RUSTFORGE",
+        "category": "Backend Engineering",
+        "description": "High-performance backend services powered by modern Rust architecture.",
+        "stack": ["Rust", "Axum", "PostgreSQL"],
+        "visual": "server"
+      },
+      {
+        "code": "05",
+        "name": "NEURALINK LAB",
+        "category": "Experimental AI",
+        "description": "Experimental workspace for AI-powered tools and intelligent automation.",
+        "stack": ["Python", "JavaScript", "AI/ML"],
+        "visual": "pixel-ai"
+      }
+    ]
+  },
+  "social": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "handle": "0xHeisenbug",
+      "url": "https://github.com/0xHeisenbug",
+      "slug": "github"
+    },
+    {
+      "id": "portfolio",
+      "label": "Portfolio",
+      "handle": "Portfolio",
+      "url": "https://portofoliodipzkyy.netlify.app/",
+      "slug": "portfolio"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "handle": "DipzkyDev",
+      "url": "https://www.linkedin.com/in/DipzkyDev/",
+      "slug": "linkedin"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "handle": "@kyymahatir",
+      "url": "https://www.instagram.com/kyymahatir/",
+      "slug": "instagram"
+    }
+  ]
+}

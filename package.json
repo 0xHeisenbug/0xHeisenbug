@@ -1,0 +1,31 @@
+{
+  "name": "0xheisenbug-github-profile",
+  "version": "1.0.0",
+  "description": "Automated animated Crimson Cyber GitHub Profile README portfolio for 0xHeisenbug",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "node profile/render.mjs && node preview/server.mjs",
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "build": "node profile/fetch.mjs && node profile/render.mjs",
+    "validate": "node scripts/validate.mjs",
+    "preview": "node preview/server.mjs"
+  },
+  "keywords": [
+    "github-profile",
+    "svg",
+    "pixel-art",
+    "crimson-cyber",
+    "0xheisenbug"
+  ],
+  "author": "0xHeisenbug",
+  "license": "MIT",
+  "dependencies": {
+    "sharp": "0.35.6",
+    "simple-icons": "16.41.0"
+  }
+}

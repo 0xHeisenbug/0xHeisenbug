@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0xHEISENBUG — GitHub Profile Preview</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-brand">
+      <span class="dot"></span>
+      <strong>0xHEISENBUG</strong>
+      <span class="muted">// CRIMSON CYBER PREVIEW</span>
+    </div>
+    <div class="toolbar-controls">
+      <button id="btnViewReadme" class="btn active" type="button">README Layout</button>
+      <button id="btnViewInspect" class="btn" type="button">Inspect Cards</button>
+      <button id="btnThemeToggle" class="btn btn-accent" type="button">Switch to Light</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="readmeView" class="readme-shell">
+      <div class="readme-header-bar">README.md — GitHub Profile Width (~1012px)</div>
+      <div class="readme-body">
+        <div class="card-row">
+          <img data-card="header" alt="0xHEISENBUG Header" />
+        </div>
+        <div class="card-row">
+          <img data-card="about" alt="0xHEISENBUG About" />
+        </div>
+        <div class="card-row">
+          <img data-card="stack" alt="0xHEISENBUG Stack" />
+        </div>
+        <div class="card-row card-split">
+          <img data-card="stats" alt="0xHeisenbug Stats" />
+          <img data-card="languages" alt="0xHeisenbug Languages" />
+        </div>
+        <div class="card-row">
+          <img data-card="streak" alt="0xHeisenbug Streak" />
+        </div>
+        <div class="card-row">
+          <img data-card="projects" alt="0xHeisenbug Projects" />
+        </div>
+        <div class="card-row">
+          <img data-card="links" alt="0xHeisenbug Links" />
+        </div>
+        <div class="card-row">
+          <img data-card="footer" alt="0xHEISENBUG Footer" />
+        </div>
+      </div>
+    </section>
+
+    <section id="inspectView" class="inspect-shell hidden">
+      <div class="inspect-grid" id="inspectGrid"></div>
+    </section>
+  </main>
+
+  <script src="./preview.js"></script>
+</body>
+</html>

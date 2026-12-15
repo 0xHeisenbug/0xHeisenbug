@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="120" viewBox="0 0 1280 120" role="img" aria-label="Terminal Footer">
+  <title>Terminal Footer</title>
+  <style>
+    svg {
+      font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    text {
+      font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      dominant-baseline: alphabetic;
+    }
+    @keyframes ccReveal {
+      0%, 100% { opacity: 0.08; transform: scale(0.86); }
+      22% { opacity: 1; transform: scale(1); }
+      82% { opacity: 1; transform: scale(1); }
+      92% { opacity: 0.08; transform: scale(0.86); }
+    }
+
+    @keyframes ccFadeIn {
+      0%, 100% { opacity: 0; transform: translateY(4px); }
+      22% { opacity: 1; transform: translateY(0); }
+      82% { opacity: 1; transform: translateY(0); }
+      92% { opacity: 0; transform: translateY(-2px); }
+    }
+
+    @keyframes ccNoiseFade {
+      0% { opacity: 0.55; }
+      16% { opacity: 0.45; }
+      22% { opacity: 0; }
+      82% { opacity: 0; }
+      92% { opacity: 0.45; }
+      100% { opacity: 0.55; }
+    }
+
+    @keyframes ccSweep {
+      0% { transform: translateX(-180px); opacity: 0; }
+      12% { opacity: 0.32; }
+      35% { transform: translateX(1320px); opacity: 0; }
+      100% { transform: translateX(1320px); opacity: 0; }
+    }
+
+    @keyframes ccPulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    .px-sq {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ccReveal 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+    }
+
+    .px-noise {
+      animation: ccNoiseFade 12s ease-in-out infinite both;
+    }
+
+    .anim-line {
+      animation: ccFadeIn 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+    }
+
+    .anim-sweep {
+      animation: ccSweep 12s ease-in-out infinite;
+    }
+
+    .anim-pulse {
+      animation: ccPulse 2.4s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .px-sq, .anim-line, .anim-pulse {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .px-noise, .anim-sweep {
+        animation: none !important;
+        opacity: 0 !important;
+      }
+    }
+  </style>
+  <rect width="1280" height="120" fill="#FFFFFF" rx="12" />
+  
+    <rect x="0.5" y="0.5" width="1279" height="119" rx="12" fill="#FFF5F2" stroke="#EBD8D5" stroke-width="1" />
+  <rect x="1" y="1" width="1278" height="3" rx="1.5" fill="#D7193F" opacity="0.85" />
+  <!-- Subtle corner brackets -->
+  <path d="M 1 11 L 1 1 L 11 1" fill="none" stroke="#F04462" stroke-width="1.5" opacity="0.65" />
+  <path d="M 1269 1 L 1279 1 L 1279 11" fill="none" stroke="#F04462" stroke-width="1.5" opacity="0.65" />
+    <text x="36" y="65" fill="#F04462" font-size="14" font-weight="700">&gt; git push origin main</text>
+    <rect class="px-sq" style="animation-delay: 0.15s" x="360" y="53" width="14" height="14" rx="3" fill="#F4A8B4" />
+<rect class="px-sq" style="animation-delay: 0.21s" x="379" y="53" width="14" height="14" rx="3" fill="#F4A8B4" />
+<rect class="px-sq" style="animation-delay: 0.27s" x="398" y="53" width="14" height="14" rx="3" fill="#F4A8B4" />
+<rect class="px-sq" style="animation-delay: 0.33s" x="417" y="53" width="14" height="14" rx="3" fill="#F4A8B4" />
+<rect class="px-sq" style="animation-delay: 0.39s" x="436" y="53" width="14" height="14" rx="3" fill="#F4A8B4" />
+<rect class="px-sq" style="animation-delay: 0.45s" x="455" y="53" width="14" height="14" rx="3" fill="#F07A8E" />
+<rect class="px-sq" style="animation-delay: 0.51s" x="474" y="53" width="14" height="14" rx="3" fill="#F07A8E" />
+<rect class="px-sq" style="animation-delay: 0.57s" x="493" y="53" width="14" height="14" rx="3" fill="#F07A8E" />
+<rect class="px-sq" style="animation-delay: 0.63s" x="512" y="53" width="14" height="14" rx="3" fill="#F07A8E" />
+<rect class="px-sq" style="animation-delay: 0.69s" x="531" y="53" width="14" height="14" rx="3" fill="#F07A8E" />
+<rect class="px-sq" style="animation-delay: 0.75s" x="550" y="53" width="14" height="14" rx="3" fill="#F04462" />
+<rect class="px-sq" style="animation-delay: 0.81s" x="569" y="53" width="14" height="14" rx="3" fill="#F04462" />
+<rect class="px-sq" style="animation-delay: 0.87s" x="588" y="53" width="14" height="14" rx="3" fill="#F04462" />
+<rect class="px-sq" style="animation-delay: 0.93s" x="607" y="53" width="14" height="14" rx="3" fill="#F04462" />
+<rect class="px-sq" style="animation-delay: 0.99s" x="626" y="53" width="14" height="14" rx="3" fill="#F04462" />
+<rect class="px-sq" style="animation-delay: 1.05s" x="645" y="53" width="14" height="14" rx="3" fill="#D7193F" />
+<rect class="px-sq" style="animation-delay: 1.11s" x="664" y="53" width="14" height="14" rx="3" fill="#D7193F" />
+<rect class="px-sq" style="animation-delay: 1.17s" x="683" y="53" width="14" height="14" rx="3" fill="#D7193F" />
+<rect class="px-sq" style="animation-delay: 1.23s" x="702" y="53" width="14" height="14" rx="3" fill="#D7193F" />
+<rect class="px-sq" style="animation-delay: 1.29s" x="721" y="53" width="14" height="14" rx="3" fill="#D7193F" />
+<rect class="px-sq" style="animation-delay: 1.35s" x="740" y="53" width="14" height="14" rx="3" fill="#A81230" />
+<rect class="px-sq" style="animation-delay: 1.41s" x="759" y="53" width="14" height="14" rx="3" fill="#A81230" />
+<rect class="px-sq" style="animation-delay: 1.47s" x="778" y="53" width="14" height="14" rx="3" fill="#A81230" />
+<rect class="px-sq" style="animation-delay: 1.53s" x="797" y="53" width="14" height="14" rx="3" fill="#A81230" />
+    <text class="anim-line" style="animation-delay: 1.65s" x="1244" y="65" text-anchor="end" fill="#181116" font-size="13.5" font-weight="700">Everything up-to-date</text>
+  
+</svg>

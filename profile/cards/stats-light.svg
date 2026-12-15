@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="628" height="340" viewBox="0 0 628 340" role="img" aria-label="GitHub Statistics (Demo Data)">
+  <title>GitHub Statistics (Demo Data)</title>
+  <style>
+    svg {
+      font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    text {
+      font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      dominant-baseline: alphabetic;
+    }
+    @keyframes ccReveal {
+      0%, 100% { opacity: 0.08; transform: scale(0.86); }
+      22% { opacity: 1; transform: scale(1); }
+      82% { opacity: 1; transform: scale(1); }
+      92% { opacity: 0.08; transform: scale(0.86); }
+    }
+
+    @keyframes ccFadeIn {
+      0%, 100% { opacity: 0; transform: translateY(4px); }
+      22% { opacity: 1; transform: translateY(0); }
+      82% { opacity: 1; transform: translateY(0); }
+      92% { opacity: 0; transform: translateY(-2px); }
+    }
+
+    @keyframes ccNoiseFade {
+      0% { opacity: 0.55; }
+      16% { opacity: 0.45; }
+      22% { opacity: 0; }
+      82% { opacity: 0; }
+      92% { opacity: 0.45; }
+      100% { opacity: 0.55; }
+    }
+
+    @keyframes ccSweep {
+      0% { transform: translateX(-180px); opacity: 0; }
+      12% { opacity: 0.32; }
+      35% { transform: translateX(1320px); opacity: 0; }
+      100% { transform: translateX(1320px); opacity: 0; }
+    }
+
+    @keyframes ccPulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    .px-sq {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ccReveal 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+    }
+
+    .px-noise {
+      animation: ccNoiseFade 12s ease-in-out infinite both;
+    }
+
+    .anim-line {
+      animation: ccFadeIn 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+    }
+
+    .anim-sweep {
+      animation: ccSweep 12s ease-in-out infinite;
+    }
+
+    .anim-pulse {
+      animation: ccPulse 2.4s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .px-sq, .anim-line, .anim-pulse {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .px-noise, .anim-sweep {
+        animation: none !important;
+        opacity: 0 !important;
+      }
+    }
+  </style>
+  <rect width="628" height="340" fill="#FFFFFF" rx="12" />
+  
+    <rect x="0.5" y="0.5" width="627" height="339" rx="12" fill="#FFF5F2" stroke="#EBD8D5" stroke-width="1" />
+  <rect x="1" y="1" width="626" height="3" rx="1.5" fill="#D7193F" opacity="0.85" />
+  <!-- Subtle corner brackets -->
+  <path d="M 1 11 L 1 1 L 11 1" fill="none" stroke="#F04462" stroke-width="1.5" opacity="0.65" />
+  <path d="M 617 1 L 627 1 L 627 11" fill="none" stroke="#F04462" stroke-width="1.5" opacity="0.65" />
+  <g class="card-header">
+    <rect x="28" y="24" width="8" height="8" rx="2" fill="#D7193F" />
+    <text x="44" y="32" fill="#181116" font-size="13" font-weight="700" letter-spacing="1.8">GITHUB STATS</text>
+    
+    <text x="600" y="32" text-anchor="end" fill="#F04462" font-size="11" font-weight="600" letter-spacing="1">DEMO DATA</text>
+    <line x1="28" y1="58" x2="600" y2="58" stroke="#EBD8D5" stroke-width="1" />
+  </g>
+    
+      <g>
+        <rect class="px-sq" style="animation-delay: 0.20s" x="45" y="251" width="46" height="11" rx="2.5" fill="#F4A8B4" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.25s" x="45" y="236" width="46" height="11" rx="2.5" fill="#F4A8B4" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.30s" x="45" y="221" width="46" height="11" rx="2.5" fill="#F07A8E" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.35s" x="45" y="206" width="46" height="11" rx="2.5" fill="#F07A8E" opacity="1" />
+<rect x="45" y="191" width="46" height="11" rx="2.5" fill="#F3E5E5" opacity="0.45" />
+<rect x="45" y="176" width="46" height="11" rx="2.5" fill="#F3E5E5" opacity="0.45" />
+<rect x="45" y="161" width="46" height="11" rx="2.5" fill="#F3E5E5" opacity="0.45" />
+<rect x="45" y="146" width="46" height="11" rx="2.5" fill="#F3E5E5" opacity="0.45" />
+<rect x="45" y="131" width="46" height="11" rx="2.5" fill="#F3E5E5" opacity="0.45" />
+<rect x="45" y="116" width="46" height="11" rx="2.5" fill="#F3E5E5" opacity="0.45" />
+        <text x="68" y="290" text-anchor="middle" fill="#181116" font-size="14" font-weight="700">24</text>
+        <text x="68" y="308" text-anchor="middle" fill="#776A70" font-size="10.5" font-weight="600">REPOS</text>
+      </g>
+
+      <g>
+        <rect class="px-sq" style="animation-delay: 0.34s" x="155" y="251" width="46" height="11" rx="2.5" fill="#F4A8B4" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.39s" x="155" y="236" width="46" height="11" rx="2.5" fill="#F4A8B4" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.44s" x="155" y="221" width="46" height="11" rx="2.5" fill="#F07A8E" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.49s" x="155" y="206" width="46" height="11" rx="2.5" fill="#F07A8E" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.54s" x="155" y="191" width="46" height="11" rx="2.5" fill="#F04462" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.59s" x="155" y="176" width="46" height="11" rx="2.5" fill="#F04462" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.64s" x="155" y="161" width="46" height="11" rx="2.5" fill="#D7193F" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.69s" x="155" y="146" width="46" height="11" rx="2.5" fill="#D7193F" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.74s" x="155" y="131" width="46" height="11" rx="2.5" fill="#A81230" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.79s" x="155" y="116" width="46" height="11" rx="2.5" fill="#A81230" opacity="1" />
+        <text x="178" y="290" text-anchor="middle" fill="#181116" font-size="14" font-weight="700">1,284</text>
+        <text x="178" y="308" text-anchor="middle" fill="#776A70" font-size="10.5" font-weight="600">CONTRIBS</text>
+      </g>
+
+      <g>
+        <rect class="px-sq" style="animation-delay: 0.48s" x="265" y="251" width="46" height="11" rx="2.5" fill="#F4A8B4" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.53s" x="265" y="236" width="46" height="11" rx="2.5" fill="#F4A8B4" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.58s" x="265" y="221" width="46" height="11" rx="2.5" fill="#F07A8E" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.63s" x="265" y="206" width="46" height="11" rx="2.5" fill="#F07A8E" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.68s" x="265" y="191" width="46" height="11" rx="2.5" fill="#F04462" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.73s" x="265" y="176" width="46" height="11" rx="2.5" fill="#F04462" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.78s" x="265" y="161" width="46" height="11" rx="2.5" fill="#D7193F" opacity="1" />
+<rect x="265" y="146" width="46" height="11" rx="2.5" fill="#F3E5E5" opacity="0.45" />
+<rect x="265" y="131" width="46" height="11" rx="2.5" fill="#F3E5E5" opacity="0.45" />
+<rect x="265" y="116" width="46" height="11" rx="2.5" fill="#F3E5E5" opacity="0.45" />
+        <text x="288" y="290" text-anchor="middle" fill="#181116" font-size="14" font-weight="700">156</text>
+        <text x="288" y="308" text-anchor="middle" fill="#776A70" font-size="10.5" font-weight="600">STARS</text>
+      </g>
+
+      <g>
+        <rect class="px-sq" style="animation-delay: 0.62s" x="375" y="251" width="46" height="11" rx="2.5" fill="#F4A8B4" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.67s" x="375" y="236" width="46" height="11" rx="2.5" fill="#F4A8B4" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.72s" x="375" y="221" width="46" height="11" rx="2.5" fill="#F07A8E" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.77s" x="375" y="206" width="46" height="11" rx="2.5" fill="#F07A8E" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.82s" x="375" y="191" width="46" height="11" rx="2.5" fill="#F04462" opacity="1" />
+<rect x="375" y="176" width="46" height="11" rx="2.5" fill="#F3E5E5" opacity="0.45" />
+<rect x="375" y="161" width="46" height="11" rx="2.5" fill="#F3E5E5" opacity="0.45" />
+<rect x="375" y="146" width="46" height="11" rx="2.5" fill="#F3E5E5" opacity="0.45" />
+<rect x="375" y="131" width="46" height="11" rx="2.5" fill="#F3E5E5" opacity="0.45" />
+<rect x="375" y="116" width="46" height="11" rx="2.5" fill="#F3E5E5" opacity="0.45" />
+        <text x="398" y="290" text-anchor="middle" fill="#181116" font-size="14" font-weight="700">42</text>
+        <text x="398" y="308" text-anchor="middle" fill="#776A70" font-size="10.5" font-weight="600">PRs</text>
+      </g>
+
+      <g>
+        <rect class="px-sq" style="animation-delay: 0.76s" x="485" y="251" width="46" height="11" rx="2.5" fill="#F4A8B4" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.81s" x="485" y="236" width="46" height="11" rx="2.5" fill="#F4A8B4" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.86s" x="485" y="221" width="46" height="11" rx="2.5" fill="#F07A8E" opacity="1" />
+<rect class="px-sq" style="animation-delay: 0.91s" x="485" y="206" width="46" height="11" rx="2.5" fill="#F07A8E" opacity="1" />
+<rect x="485" y="191" width="46" height="11" rx="2.5" fill="#F3E5E5" opacity="0.45" />
+<rect x="485" y="176" width="46" height="11" rx="2.5" fill="#F3E5E5" opacity="0.45" />
+<rect x="485" y="161" width="46" height="11" rx="2.5" fill="#F3E5E5" opacity="0.45" />
+<rect x="485" y="146" width="46" height="11" rx="2.5" fill="#F3E5E5" opacity="0.45" />
+<rect x="485" y="131" width="46" height="11" rx="2.5" fill="#F3E5E5" opacity="0.45" />
+<rect x="485" y="116" width="46" height="11" rx="2.5" fill="#F3E5E5" opacity="0.45" />
+        <text x="508" y="290" text-anchor="middle" fill="#181116" font-size="14" font-weight="700">18</text>
+        <text x="508" y="308" text-anchor="middle" fill="#776A70" font-size="10.5" font-weight="600">ISSUES</text>
+      </g>
+    <text x="314" y="324" text-anchor="middle" fill="#776A70" font-size="10.5">LOGARITHMIC PIXEL TOWER SCALE • DEMO DATA</text>
+  
+</svg>
